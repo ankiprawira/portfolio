@@ -44,7 +44,7 @@ export const siteConfig = {
     {
       name: "Trip Desk QE",
       description:
-        "Selenium coverage for a flight-booking app, with an LLM quality gate on pull requests. Gemini reads the test diff, picks the new or updated scenarios, and CI runs only those tests.",
+        "Selenium coverage for a custom flight-booking app, with an LLM quality gate on pull requests. Gemini reads the test diff, picks the new or updated scenarios, and CI runs only those tests.",
       link: "https://github.com/ankiprawira/trip-desk-qe",
       skills: ["Java", "Selenium", "Spring Boot", "PostgreSQL"],
     },
