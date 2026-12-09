@@ -3,7 +3,7 @@ export const siteConfig = {
   title: "Quality Engineer and SDET",
   description:
     "QA engineer focused on test automation for web, mobile, and APIs. Playwright, Maestro, and CI quality gates.",
-  accentColor: "#1d4ed8",
+  accentColor: "#0071E3",
   social: {
     email: "ankiprawira@gmail.com",
     linkedin: "https://linkedin.com/in/ankiprawira",
