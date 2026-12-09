@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "../config";
+import portrait from "../assets/portrait.png";
 ---
 
 <div
@@ -132,16 +133,28 @@ import { siteConfig } from "../config";
   <div class="h-full mx-auto p-8 sm:p-12 md:p-24 flex items-center">
     <div>
       <h2
-        class="text-pretty text-xl sm:text-2xl md:text-5xl font-bold tracking-tight text-gray-700 animate-fade-in"
+        class="text-pretty text-xl sm:text-2xl md:text-[4rem] font-bold tracking-tight text-gray-700 animate-fade-in"
       >
-        Hello! 👋
+        <span class="greeting-row">
+          <span class="greeting-slot"><span id="greeting">Hello!</span></span>
+          <span class="greeting-wave">👋</span>
+        </span>
       </h2>
       <h1
-        class="mt-6 sm:mt-8 md:mt-10 text-pretty text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tight text-gray-800 animate-fade-in animation-delay-200"
+        class="mt-0 flex flex-wrap items-center gap-6 sm:gap-8 md:gap-10 text-pretty text-4xl sm:text-5xl md:text-6xl lg:text-[6.3rem] font-bold tracking-normal text-gray-800 animate-fade-in animation-delay-200"
       >
-        I'm <span style={{ color: siteConfig.accentColor }}
-          >{siteConfig.name}</span
-        >
+        <span>
+          I'm <span style={{ color: siteConfig.accentColor }}
+            >{siteConfig.name}</span
+          >
+        </span>
+        <img
+          src={portrait.src}
+          width={portrait.width}
+          height={portrait.height}
+          alt=""
+          class="h-20 w-auto sm:h-24 md:h-32 lg:h-44"
+        />
       </h1>
       <p
         class="mt-4 sm:mt-6 md:mt-8 text-pretty text-base sm:text-lg md:text-xl/8 font-medium text-gray-600 animate-fade-in animation-delay-400"
@@ -151,14 +164,14 @@ import { siteConfig } from "../config";
     </div>
   </div>
   <div
-    class="absolute bottom-0 left-0 right-0 p-8 sm:p-12 md:p-24 flex gap-x-4 sm:gap-x-6 md:gap-x-8 text-gray-700 animate-fade-in animation-delay-600"
+    class="absolute bottom-0 left-0 right-0 p-8 sm:p-12 md:p-24 flex gap-x-1 sm:gap-x-2 text-gray-700 animate-fade-in animation-delay-600"
   >
     {
       siteConfig.social?.email && (
         <a
           href={`mailto:${siteConfig.social.email}`}
           aria-label="Email"
-          class="transition-colors duration-300 hover:text-[var(--accent-color)]"
+          class="flex items-center justify-center rounded-full p-2.5 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -167,7 +180,7 @@ import { siteConfig } from "../config";
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.5"
             stroke-linecap="round"
             stroke-linejoin="round"
             class="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8"
@@ -186,7 +199,7 @@ import { siteConfig } from "../config";
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
-          class="transition-colors duration-300 hover:text-[var(--accent-color)]"
+          class="flex items-center justify-center rounded-full p-2.5 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -195,7 +208,7 @@ import { siteConfig } from "../config";
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.5"
             stroke-linecap="round"
             stroke-linejoin="round"
             class="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8"
@@ -219,7 +232,7 @@ import { siteConfig } from "../config";
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Twitter"
-          class="transition-colors duration-300 hover:text-[var(--accent-color)]"
+          class="flex items-center justify-center rounded-full p-2.5 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -228,7 +241,7 @@ import { siteConfig } from "../config";
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.5"
             stroke-linecap="round"
             stroke-linejoin="round"
             class="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8"
@@ -249,7 +262,7 @@ import { siteConfig } from "../config";
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
-          class="transition-colors duration-300 hover:text-[var(--accent-color)]"
+          class="flex items-center justify-center rounded-full p-2.5 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -258,7 +271,7 @@ import { siteConfig } from "../config";
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.5"
             stroke-linecap="round"
             stroke-linejoin="round"
             class="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8"
@@ -274,7 +287,110 @@ import { siteConfig } from "../config";
   </div>
 </div>
 
+<script>
+  const greetings = [
+    "Hello!",
+    "Hola!",
+    "Bonjour!",
+    "你好!",
+    "こんにちは!",
+    "Halo!",
+    "Hai!",
+    "สวัสดี!",
+    "Xin chào!",
+    "Kumusta!",
+    "မင်္ဂလာပါ!",
+    "ជំរាបសួរ!",
+    "ສະບາຍດີ!",
+  ];
+
+  const greeting = document.getElementById("greeting");
+  const slot = greeting?.parentElement;
+  const textWidth = (text: string) => {
+    if (!greeting) return 0;
+    const probe = document.createElement("span");
+    const style = getComputedStyle(greeting);
+    probe.textContent = text;
+    probe.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${style.font};letter-spacing:${style.letterSpacing};`;
+    document.body.appendChild(probe);
+    const width = probe.getBoundingClientRect().width;
+    probe.remove();
+    return width;
+  };
+
+  if (greeting && slot && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let index = 0;
+    let swapping = false;
+    const slotWidth = (text: string) => Math.ceil(textWidth(text)) + 4;
+    slot.style.width = `${slotWidth(greeting.textContent ?? "")}px`;
+    setInterval(() => {
+      if (swapping) return;
+      swapping = true;
+      index = (index + 1) % greetings.length;
+      slot.style.width = `${slotWidth(greetings[index])}px`;
+      greeting.classList.add("is-leaving");
+      window.setTimeout(() => {
+        greeting.textContent = greetings[index];
+        greeting.classList.add("is-entering");
+        greeting.classList.remove("is-leaving");
+        greeting.getBoundingClientRect();
+        greeting.classList.remove("is-entering");
+        swapping = false;
+      }, 450);
+    }, 2600);
+  }
+</script>
+
 <style>
+  .greeting-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+    white-space: nowrap;
+  }
+
+  .greeting-slot {
+    display: inline-grid;
+    align-items: center;
+    overflow: hidden;
+    line-height: 1;
+    padding-top: 0.7em;
+    padding-bottom: 0.9em;
+    margin-bottom: -0.72em;
+    padding-inline: 0.12em;
+    font-size: inherit;
+    white-space: nowrap;
+    transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #greeting {
+    grid-area: 1 / 1;
+    align-self: center;
+    line-height: 1.15;
+    transition:
+      transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.4s ease,
+      filter 0.45s ease;
+  }
+
+  .greeting-wave {
+    line-height: 1;
+    transform: translateY(0.1em);
+  }
+
+  #greeting.is-leaving {
+    transform: translateY(-260%);
+    opacity: 0;
+    filter: blur(8px);
+  }
+
+  #greeting.is-entering {
+    transform: translateY(220%);
+    opacity: 0;
+    filter: blur(8px);
+    transition: none;
+  }
+
   @keyframes fadeIn {
     from {
       opacity: 0;

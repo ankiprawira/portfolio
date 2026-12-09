@@ -1,20 +1,30 @@
 ---
 import { siteConfig } from "../config";
+import aboutPortrait from "../assets/about.png";
 ---
 
 <section id="about" class="p-8 sm:p-12 md:p-16 lg:p-24">
   <div>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-      <div class="lg:col-span-4">
-        <h2
-          class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900"
-        >
-          About Me
-        </h2>
-        <div
-          class="w-[75px] h-[5px] mt-2 rounded-full"
-          style={`background-color: ${siteConfig.accentColor}`}
-        >
+      <div class="lg:col-span-4 flex items-center gap-4 sm:gap-6">
+        <img
+          src={aboutPortrait.src}
+          width={aboutPortrait.width}
+          height={aboutPortrait.height}
+          alt=""
+          class="h-16 w-auto shrink-0 sm:h-20 xl:h-24"
+        />
+        <div>
+          <h2
+            class="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold tracking-tight text-gray-900"
+          >
+            About Me
+          </h2>
+          <div
+            class="w-[75px] h-[5px] mt-2 rounded-full"
+            style={`background-color: ${siteConfig.accentColor}`}
+          >
+          </div>
         </div>
       </div>
 
@@ -27,7 +37,7 @@ import { siteConfig } from "../config";
           <div class="flex flex-wrap gap-3">
             {
               siteConfig.skills.map((skill) => (
-                <span class="px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-100 text-gray-800 rounded-full text-sm sm:text-base md:text-lg font-medium hover:bg-gray-200 transition-colors duration-200">
+                <span class="px-3 sm:px-4 py-1.5 sm:py-2 bg-black/[0.06] text-gray-800 rounded-full text-sm sm:text-base md:text-lg font-medium">
                   {skill}
                 </span>
               ))

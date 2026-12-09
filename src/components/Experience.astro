@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "../config";
+import experiencePortrait from "../assets/experience.png";
 const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
 ---
 
@@ -8,14 +9,23 @@ const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
     <section id="experience" class="p-8 sm:p-12 md:p-16 lg:p-24">
       <div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-          <div class="lg:col-span-4">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900">
-              Experience
-            </h2>
-            <div
-              class="w-[75px] h-[5px] mt-2 rounded-full"
-              style={`background-color: ${siteConfig.accentColor}`}
+          <div class="lg:col-span-4 flex items-center gap-3 sm:gap-4">
+            <img
+              src={experiencePortrait.src}
+              width={experiencePortrait.width}
+              height={experiencePortrait.height}
+              alt=""
+              class="h-16 w-auto shrink-0 sm:h-20 xl:h-24"
             />
+            <div>
+              <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-[4.15rem] font-bold tracking-tight text-gray-900">
+                Experience
+              </h2>
+              <div
+                class="w-[75px] h-[5px] mt-2 rounded-full"
+                style={`background-color: ${siteConfig.accentColor}`}
+              />
+            </div>
           </div>
 
           <div class="lg:col-span-8">

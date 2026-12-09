@@ -11,11 +11,15 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
   class="fixed top-0 left-0 right-0 z-50 hidden md:block transition-all duration-300"
 >
   <nav class="max-w-7xl mx-auto px-8 py-4">
-    <ul class="flex items-center gap-8 justify-center">
+    <ul id="nav-links" class="relative flex items-center gap-2 justify-center">
+      <span
+        id="nav-pill"
+        class="pointer-events-none absolute left-0 top-0 rounded-full bg-black/[0.06] opacity-0 transition-all duration-300 ease-out"
+      ></span>
       <li>
         <a
           href="#about"
-          class="text-gray-700 hover:text-black transition-colors font-medium"
+          class="relative z-10 block rounded-full px-4 py-2 text-gray-700 transition-colors font-medium hover:text-black"
         >
           About
         </a>
@@ -25,7 +29,7 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
           <li>
             <a
               href="#projects"
-              class="text-gray-700 hover:text-black transition-colors font-medium"
+              class="relative z-10 block rounded-full px-4 py-2 text-gray-700 transition-colors font-medium hover:text-black"
             >
               Projects
             </a>
@@ -37,7 +41,7 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
           <li>
             <a
               href="#experience"
-              class="text-gray-700 hover:text-black transition-colors font-medium"
+              class="relative z-10 block rounded-full px-4 py-2 text-gray-700 transition-colors font-medium hover:text-black"
             >
               Experience
             </a>
@@ -49,7 +53,7 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
           <li>
             <a
               href="#education"
-              class="text-gray-700 hover:text-black transition-colors font-medium"
+              class="relative z-10 block rounded-full px-4 py-2 text-gray-700 transition-colors font-medium hover:text-black"
             >
               Education
             </a>
@@ -61,6 +65,28 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
 </header>
 
 <script>
+  const nav = document.getElementById("nav-links");
+  const pill = document.getElementById("nav-pill");
+  const links = nav?.querySelectorAll("a") ?? [];
+
+  const placePill = (link: HTMLElement) => {
+    if (!nav || !pill) return;
+    const navBox = nav.getBoundingClientRect();
+    const box = link.getBoundingClientRect();
+    pill.style.opacity = "1";
+    pill.style.width = `${box.width}px`;
+    pill.style.height = `${box.height}px`;
+    pill.style.transform = `translate(${box.left - navBox.left}px, ${box.top - navBox.top}px)`;
+  };
+
+  links.forEach((link) => {
+    link.addEventListener("mouseenter", () => placePill(link));
+  });
+
+  nav?.addEventListener("mouseleave", () => {
+    if (pill) pill.style.opacity = "0";
+  });
+
   window.addEventListener("scroll", () => {
     const header = document.getElementById("header");
     if (window.scrollY > 100) {
