@@ -2,6 +2,14 @@
 import { siteConfig } from "../config";
 import projectsPortrait from "../assets/projects.png";
 const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
+const projectsCtaLabel = siteConfig.projectsCta?.label?.trim() ?? "";
+const projectsCtaLink =
+  siteConfig.projectsCta?.link?.trim() || siteConfig.social?.github;
+const showProjectsCta =
+  hasProjects &&
+  siteConfig.projects.length >= 3 &&
+  projectsCtaLabel.length > 0 &&
+  Boolean(projectsCtaLink);
 ---
 
 {
@@ -104,6 +112,30 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
                 );
               })}
             </div>
+            {showProjectsCta && (
+              <a
+                href={projectsCtaLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-8 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm sm:text-base font-medium text-gray-800 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
+                style={`--accent-color: ${siteConfig.accentColor}`}
+              >
+                {projectsCtaLabel}
+                <svg
+                  class="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M7 17L17 7M17 7H7M17 7V17"
+                  />
+                </svg>
+              </a>
+            )}
           </div>
         </div>
       </div>

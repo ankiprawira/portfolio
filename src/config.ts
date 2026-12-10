@@ -11,7 +11,7 @@ export const siteConfig = {
     github: "https://github.com/ankiprawira",
   },
   aboutMe:
-  "Professional bug catcher, currently automating the job. A Quality engineer and SDET with about 4.5 years on high-traffic products, writing tests for web, mobile, and APIs so the bugs get found before users do.",
+    "Professional bug catcher, currently automating the job. A Quality engineer and SDET with about 4.5 years on high-traffic products, writing tests for web, mobile, and APIs so the bugs get found before users do.",
   skills: [
     "Python",
     "Java",
@@ -50,6 +50,10 @@ export const siteConfig = {
       skills: ["Unity", "C#", "Vuforia", "Android"],
     },
   ],
+  projectsCta: {
+    label: "More on GitHub",
+    link: "https://github.com/ankiprawira",
+  },
   experience: [
     {
       company: "Ninja Van",
