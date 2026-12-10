@@ -143,18 +143,25 @@ import portrait from "../assets/portrait.png";
       <h1
         class="mt-0 flex flex-wrap items-center gap-6 sm:gap-8 md:gap-10 text-pretty text-4xl sm:text-5xl md:text-6xl lg:text-[6.3rem] font-bold tracking-normal text-gray-800 animate-fade-in animation-delay-200"
       >
-        <span>
+        <span class="hero-name">
           I'm <span style={{ color: siteConfig.accentColor }}
             >{siteConfig.name}</span
           >
         </span>
-        <img
-          src={portrait.src}
-          width={portrait.width}
-          height={portrait.height}
-          alt=""
-          class="h-20 w-auto sm:h-24 md:h-32 lg:h-44"
-        />
+        <span class="memoji">
+          {
+            siteConfig.bubble?.trim() && (
+              <span class="memoji-bubble">{siteConfig.bubble}</span>
+            )
+          }
+          <img
+            src={portrait.src}
+            width={portrait.width}
+            height={portrait.height}
+            alt=""
+            class="h-20 w-auto sm:h-24 md:h-32 lg:h-44"
+          />
+        </span>
       </h1>
       <p
         class="mt-4 sm:mt-6 md:mt-8 text-pretty text-base sm:text-lg md:text-xl/8 font-medium text-gray-600 animate-fade-in animation-delay-400"
@@ -318,6 +325,17 @@ import portrait from "../assets/portrait.png";
     return width;
   };
 
+  const heroName = document.querySelector(".hero-name");
+  const memoji = document.querySelector(".memoji");
+  const placeMemoji = () => {
+    if (!heroName || !memoji) return;
+    memoji.classList.remove("is-inline");
+    const wrapped = memoji.offsetTop > heroName.offsetTop + 8;
+    memoji.classList.toggle("is-inline", !wrapped);
+  };
+  placeMemoji();
+  window.addEventListener("resize", placeMemoji);
+
   if (greeting && slot && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     let index = 0;
     let swapping = false;
@@ -342,6 +360,79 @@ import portrait from "../assets/portrait.png";
 </script>
 
 <style>
+  .hero-name,
+  .memoji {
+    flex: 0 0 auto;
+  }
+
+  .hero-name {
+    white-space: nowrap;
+  }
+
+  .memoji {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-end;
+  }
+
+  .memoji-bubble {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    bottom: calc(100% + 0.15rem);
+    transform: translateX(-52%) rotate(16deg);
+    transform-origin: 72% 100%;
+    background: #5eb6ef;
+    color: white;
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Avenir Next", sans-serif;
+    font-weight: 650;
+    font-size: 0.62rem;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    padding: 0.48rem 1.35rem 0.52rem;
+    border-radius: 999px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  }
+
+  .memoji.is-inline .memoji-bubble {
+    display: block;
+  }
+
+  .memoji-bubble::after {
+    content: "";
+    position: absolute;
+    right: 12%;
+    bottom: -0.28rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    background: inherit;
+    border-bottom-right-radius: 0.55rem;
+    transform: rotate(28deg) skewX(-8deg);
+  }
+
+  @media (min-width: 640px) {
+    .memoji-bubble {
+      font-size: 0.72rem;
+      padding: 0.55rem 1.6rem 0.6rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .memoji-bubble {
+      font-size: 0.85rem;
+      bottom: calc(100% + 0.2rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .memoji-bubble {
+      font-size: 1.05rem;
+      padding: 0.62rem 1.9rem 0.68rem;
+    }
+  }
+
   .greeting-row {
     display: inline-flex;
     align-items: center;

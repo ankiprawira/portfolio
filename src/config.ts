@@ -1,6 +1,7 @@
 export const siteConfig = {
   name: "Anki Prawira",
   title: "Quality Engineer and SDET",
+  bubble: "I catch bugs for a living!",
   description:
     "QA engineer focused on test automation for web, mobile, and APIs. Playwright, Maestro, and CI quality gates.",
   accentColor: "#0071E3",
@@ -28,25 +29,25 @@ export const siteConfig = {
   ],
   projects: [
     {
-      name: "TradisoundsAR",
-      description:
-        "Android AR app for Indonesian traditional instruments. Marker and markerless views in Unity and Vuforia, with 3D models, instrument audio, and a scored quiz.",
-      link: "https://github.com/ankiprawira/TradisoundsAR",
-      skills: ["Unity", "C#", "Vuforia", "Android"],
-    },
-    {
-      name: "SDET Quality Gate",
+      name: "LLM-powered Quality Gate",
       description:
         "An LLM acts as a quality gate that generates the tests on every pull request. Gemini turns the Swagger spec into Playwright API tests and the page source into checkout flows, then the suite runs in CI and a failure blocks the merge.",
       link: "https://github.com/ankiprawira/sdet-quality-gate",
       skills: ["TypeScript", "Playwright", "Gemini", "GitHub Actions"],
     },
     {
-      name: "Trip Desk QE",
+      name: "LLM-based Scenario Runner",
       description:
         "Selenium coverage for a custom flight-booking app, with an LLM quality gate on pull requests. Gemini reads the test diff, picks the new or updated scenarios, and CI runs only those tests.",
       link: "https://github.com/ankiprawira/trip-desk-qe",
       skills: ["Java", "Selenium", "Spring Boot", "PostgreSQL"],
+    },
+    {
+      name: "TradisoundsAR",
+      description:
+        "Android AR app for Indonesian traditional instruments. Marker and markerless views in Unity and Vuforia, with 3D models, instrument audio, and a scored quiz.",
+      link: "https://github.com/ankiprawira/TradisoundsAR",
+      skills: ["Unity", "C#", "Vuforia", "Android"],
     },
   ],
   experience: [
