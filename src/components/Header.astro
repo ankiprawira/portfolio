@@ -87,6 +87,25 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
     if (pill) pill.style.opacity = "0";
   });
 
+  document.querySelectorAll(".social-row").forEach((row) => {
+    const pill = row.querySelector(".social-pill");
+    if (!(pill instanceof HTMLElement)) return;
+    const placePill = (link: HTMLElement) => {
+      const rowBox = row.getBoundingClientRect();
+      const box = link.getBoundingClientRect();
+      pill.style.opacity = "1";
+      pill.style.width = `${box.width}px`;
+      pill.style.height = `${box.height}px`;
+      pill.style.transform = `translate(${box.left - rowBox.left}px, ${box.top - rowBox.top}px)`;
+    };
+    row.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("mouseenter", () => placePill(link));
+    });
+    row.addEventListener("mouseleave", () => {
+      pill.style.opacity = "0";
+    });
+  });
+
   window.addEventListener("scroll", () => {
     const header = document.getElementById("header");
     if (window.scrollY > 100) {

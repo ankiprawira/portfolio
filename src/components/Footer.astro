@@ -18,14 +18,19 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
         <p class="text-base text-gray-600">
           {siteConfig.title}
         </p>
-        <div class="flex gap-x-1 -ml-2">
+        <div
+          class="social-row relative flex gap-x-1 -ml-2"
+          style={`--accent-color: ${siteConfig.accentColor}`}
+        >
+          <span
+            class="social-pill pointer-events-none absolute left-0 top-0 rounded-full bg-black/[0.06] opacity-0 transition-all duration-300 ease-out"
+          ></span>
           {
             siteConfig.social?.email && (
               <a
                 href={`mailto:${siteConfig.social.email}`}
                 aria-label="Email"
-                class="flex items-center justify-center rounded-full p-2 text-gray-600 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
-                style={`--accent-color: ${siteConfig.accentColor}`}
+                class="relative z-10 flex items-center justify-center rounded-full p-2 text-gray-600 transition-colors hover:text-[var(--accent-color)]"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -53,8 +58,7 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                class="flex items-center justify-center rounded-full p-2 text-gray-600 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
-                style={`--accent-color: ${siteConfig.accentColor}`}
+                class="relative z-10 flex items-center justify-center rounded-full p-2 text-gray-600 transition-colors hover:text-[var(--accent-color)]"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -85,8 +89,7 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Twitter"
-                class="flex items-center justify-center rounded-full p-2 text-gray-600 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
-                style={`--accent-color: ${siteConfig.accentColor}`}
+                class="relative z-10 flex items-center justify-center rounded-full p-2 text-gray-600 transition-colors hover:text-[var(--accent-color)]"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -114,8 +117,7 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                class="flex items-center justify-center rounded-full p-2 text-gray-600 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
-                style={`--accent-color: ${siteConfig.accentColor}`}
+                class="relative z-10 flex items-center justify-center rounded-full p-2 text-gray-600 transition-colors hover:text-[var(--accent-color)]"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

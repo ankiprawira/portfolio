@@ -174,14 +174,17 @@ import wave from "../assets/wave.webp";
     </div>
   </div>
   <div
-    class="absolute bottom-0 left-0 right-0 p-8 sm:p-12 md:p-24 flex gap-x-1 sm:gap-x-2 text-gray-700 animate-fade-in animation-delay-600"
+    class="social-row absolute bottom-0 left-0 right-0 p-8 sm:p-12 md:p-24 flex gap-x-1 sm:gap-x-2 text-gray-700 animate-fade-in animation-delay-600"
   >
+    <span
+      class="social-pill pointer-events-none absolute left-0 top-0 rounded-full bg-black/[0.06] opacity-0 transition-all duration-300 ease-out"
+    ></span>
     {
       siteConfig.social?.email && (
         <a
           href={`mailto:${siteConfig.social.email}`}
           aria-label="Email"
-          class="flex items-center justify-center rounded-full p-2.5 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
+          class="relative z-10 flex items-center justify-center rounded-full p-2.5 transition-colors hover:text-[var(--accent-color)]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -209,7 +212,7 @@ import wave from "../assets/wave.webp";
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
-          class="flex items-center justify-center rounded-full p-2.5 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
+          class="relative z-10 flex items-center justify-center rounded-full p-2.5 transition-colors hover:text-[var(--accent-color)]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -242,7 +245,7 @@ import wave from "../assets/wave.webp";
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Twitter"
-          class="flex items-center justify-center rounded-full p-2.5 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
+          class="relative z-10 flex items-center justify-center rounded-full p-2.5 transition-colors hover:text-[var(--accent-color)]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -272,7 +275,7 @@ import wave from "../assets/wave.webp";
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
-          class="flex items-center justify-center rounded-full p-2.5 transition-all duration-300 hover:bg-black/[0.06] hover:text-[var(--accent-color)]"
+          class="relative z-10 flex items-center justify-center rounded-full p-2.5 transition-colors hover:text-[var(--accent-color)]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
