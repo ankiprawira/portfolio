@@ -327,6 +327,7 @@ import portrait from "../assets/portrait.webp";
 
   const heroName = document.querySelector(".hero-name");
   const memoji = document.querySelector(".memoji");
+  const heroHeading = heroName?.parentElement;
   const placeMemoji = () => {
     if (!heroName || !memoji) return;
     memoji.classList.remove("is-inline");
@@ -335,6 +336,10 @@ import portrait from "../assets/portrait.webp";
   };
   placeMemoji();
   window.addEventListener("resize", placeMemoji);
+  document.fonts?.ready.then(placeMemoji);
+  if (heroHeading && "ResizeObserver" in window) {
+    new ResizeObserver(placeMemoji).observe(heroHeading);
+  }
 
   if (greeting && slot && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     let index = 0;
