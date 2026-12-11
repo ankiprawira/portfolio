@@ -1,6 +1,7 @@
 ---
 import { siteConfig } from "../config";
 import portrait from "../assets/portrait.webp";
+import wave from "../assets/wave.webp";
 ---
 
 <div
@@ -137,7 +138,9 @@ import portrait from "../assets/portrait.webp";
       >
         <span class="greeting-row">
           <span class="greeting-slot"><span id="greeting">Hello!</span></span>
-          <span class="greeting-wave">👋</span>
+          <span class="greeting-wave">
+            <img src={wave.src} width={wave.width} height={wave.height} alt="" />
+          </span>
         </span>
       </h2>
       <h1
@@ -470,8 +473,14 @@ import portrait from "../assets/portrait.webp";
   }
 
   .greeting-wave {
+    display: inline-flex;
     line-height: 1;
     transform: translateY(0.1em);
+  }
+
+  .greeting-wave img {
+    height: 1em;
+    width: auto;
   }
 
   #greeting.is-leaving {
