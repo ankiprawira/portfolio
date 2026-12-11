@@ -11,8 +11,8 @@ import wave from "../assets/wave.webp";
 >
   <!-- Gradient overlay -->
   <div
-    class="absolute inset-0 -z-10"
-    style={`background: radial-gradient(ellipse 800px 1200px at 0% 0%, ${siteConfig.accentColor}40 0%, ${siteConfig.accentColor}25 20%, ${siteConfig.accentColor}10 40%, rgba(255, 255, 255, 0.3) 70%, rgba(255, 255, 255, 0.8) 90%, white 100%)`}
+    class="hero-gradient absolute inset-0 -z-10"
+    style={`--g1: ${siteConfig.accentColor}40; --g2: ${siteConfig.accentColor}25; --g3: ${siteConfig.accentColor}10`}
   >
   </div>
   <svg
@@ -373,6 +373,32 @@ import wave from "../assets/wave.webp";
 </script>
 
 <style>
+  .hero-gradient {
+    background: radial-gradient(
+      ellipse 165% 100% at 0% 0%,
+      var(--g1) 0%,
+      var(--g2) 22%,
+      var(--g3) 46%,
+      rgba(255, 255, 255, 0.35) 72%,
+      rgba(255, 255, 255, 0.85) 88%,
+      white 100%
+    );
+  }
+
+  @media (min-width: 768px) {
+    .hero-gradient {
+      background: radial-gradient(
+        ellipse 800px 1200px at 0% 0%,
+        var(--g1) 0%,
+        var(--g2) 20%,
+        var(--g3) 40%,
+        rgba(255, 255, 255, 0.3) 70%,
+        rgba(255, 255, 255, 0.8) 90%,
+        white 100%
+      );
+    }
+  }
+
   .hero-name,
   .memoji {
     flex: 0 0 auto;

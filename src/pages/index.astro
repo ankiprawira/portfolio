@@ -19,6 +19,11 @@ import "../styles/global.css";
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={siteConfig.description} />
     <title>{siteConfig.name} - {siteConfig.title}</title>
+    <script is:inline>
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("reveal");
+      }
+    </script>
   </head>
   <body>
     <Header />
@@ -31,5 +36,35 @@ import "../styles/global.css";
       <Collaborate />
     </section>
     <Footer />
+    <script is:inline>
+      if (document.documentElement.classList.contains("reveal")) {
+        const sections = [...document.querySelectorAll(".inview-fade")];
+        const show = (visible) => {
+          visible
+            .sort(
+              (a, b) =>
+                a.getBoundingClientRect().top - b.getBoundingClientRect().top,
+            )
+            .forEach((section, index) => {
+              if (section.classList.contains("is-shown")) return;
+              section.style.animationDelay = `${index * 0.15}s`;
+              section.classList.add("is-shown");
+            });
+        };
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = [];
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              visible.push(entry.target);
+              observer.unobserve(entry.target);
+            });
+            show(visible);
+          },
+          { threshold: 0 },
+        );
+        sections.forEach((section) => observer.observe(section));
+      }
+    </script>
   </body>
 </html>
