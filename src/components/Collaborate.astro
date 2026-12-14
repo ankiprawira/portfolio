@@ -27,20 +27,21 @@ import collaborate from "../assets/collaborate.webp";
 
 <style>
   .collab-bubble {
+    --bubble: #0b93f6;
     position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
-    background: #5eb6ef;
+    background: var(--bubble);
     color: white;
     font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Avenir Next", sans-serif;
     font-weight: 650;
     font-size: 1.05rem;
     letter-spacing: -0.01em;
-    line-height: 1;
+    line-height: 1.25;
     white-space: nowrap;
-    padding: 0.9rem 1.7rem;
-    border-radius: 999px;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+    padding: 0.7rem 1.2rem;
+    border-radius: 25px;
     transition: opacity 0.3s;
   }
 
@@ -48,22 +49,33 @@ import collaborate from "../assets/collaborate.webp";
     opacity: 0.9;
   }
 
+  .collab-bubble::before,
   .collab-bubble::after {
     content: none;
   }
 
   @media (min-width: 640px) {
+    .collab-bubble::before,
     .collab-bubble::after {
       content: "";
       position: absolute;
-      left: -0.26rem;
-      top: 62%;
-      width: 0.55rem;
-      height: 0.55rem;
-      background: inherit;
-      border-bottom-left-radius: 0.55rem;
-      transform: translateY(-50%) rotate(-24deg) skewX(8deg);
-      transform-origin: 80% 30%;
+      bottom: 0;
+      height: 25px;
+    }
+
+    .collab-bubble::before {
+      z-index: -1;
+      left: -7px;
+      width: 20px;
+      background: var(--bubble);
+      border-bottom-right-radius: 16px 14px;
+    }
+
+    .collab-bubble::after {
+      left: -26px;
+      width: 26px;
+      background: #fff;
+      border-bottom-right-radius: 10px;
     }
   }
 </style>

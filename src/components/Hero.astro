@@ -334,13 +334,51 @@ import wave from "../assets/wave.webp";
   };
 
   const heroName = document.querySelector(".hero-name");
-  const memoji = document.querySelector(".memoji");
+  const memoji = document.querySelector<HTMLElement>(".memoji");
   const heroHeading = heroName?.parentElement;
+  const portraitImg = memoji?.querySelector("img");
+  let portraitReady = false;
+  let bubblePlayed = false;
+  const playBubble = () => {
+    if (!portraitReady || bubblePlayed || !memoji?.classList.contains("is-inline")) return;
+    bubblePlayed = true;
+    window.setTimeout(() => {
+      if (!memoji) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        memoji.classList.add("is-settled");
+        return;
+      }
+      const bubble = memoji.querySelector(".memoji-bubble");
+      bubble?.addEventListener(
+        "animationend",
+        (event) => {
+          if ((event as AnimationEvent).animationName !== "bubble-in") return;
+          memoji.classList.remove("is-pop");
+          memoji.classList.add("is-settled");
+        },
+        { once: true },
+      );
+      memoji.classList.add("is-pop");
+    }, 160);
+  };
+  const whenPortraitReady = () => {
+    if (!portraitImg) return Promise.resolve();
+    if (portraitImg.decode) return portraitImg.decode().catch(() => undefined);
+    if (portraitImg.complete) return Promise.resolve();
+    return new Promise<void>((resolve) => {
+      portraitImg.addEventListener("load", () => resolve(), { once: true });
+      portraitImg.addEventListener("error", () => resolve(), { once: true });
+    });
+  };
+  whenPortraitReady().then(() => {
+    portraitReady = true;
+    playBubble();
+  });
   const placeMemoji = () => {
     if (!heroName || !memoji) return;
-    memoji.classList.remove("is-inline");
     const wrapped = memoji.offsetTop > heroName.offsetTop + 8;
     memoji.classList.toggle("is-inline", !wrapped);
+    playBubble();
   };
   placeMemoji();
   window.addEventListener("resize", placeMemoji);
@@ -422,53 +460,87 @@ import wave from "../assets/wave.webp";
     bottom: calc(100% + 0.15rem);
     transform: translateX(-52%) rotate(16deg);
     transform-origin: 72% 100%;
-    background: #5eb6ef;
+    --bubble: #0b93f6;
+    --r: 16px;
+    background: var(--bubble);
     color: white;
     font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Avenir Next", sans-serif;
-    font-weight: 650;
-    font-size: 0.62rem;
+    font-weight: 500;
+    font-size: 0.68rem;
     letter-spacing: -0.01em;
-    line-height: 1;
+    line-height: 1.25;
     white-space: nowrap;
-    padding: 0.48rem 1.35rem 0.52rem;
-    border-radius: 999px;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+    padding: 0.42rem 0.8rem 0.46rem;
+    border-radius: var(--r);
+    opacity: 0;
   }
 
   .memoji.is-inline .memoji-bubble {
     display: block;
   }
 
-  .memoji-bubble::after {
+  .memoji.is-pop .memoji-bubble {
+    animation: bubble-in 0.55s cubic-bezier(0.2, 0.85, 0.25, 1.25) both;
+  }
+
+  .memoji.is-settled .memoji-bubble {
+    opacity: 1;
+  }
+
+  @keyframes bubble-in {
+    0% {
+      opacity: 0;
+      transform: translateX(-52%) rotate(16deg) scale(0.35);
+    }
+    70% {
+      opacity: 1;
+      transform: translateX(-52%) rotate(16deg) scale(1.08);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(-52%) rotate(16deg) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .memoji.is-settled .memoji-bubble {
+      animation: none;
+    }
+  }
+
+  .memoji-bubble::before {
     content: "";
     position: absolute;
-    right: 12%;
-    bottom: -0.28rem;
-    width: 0.55rem;
-    height: 0.55rem;
-    background: inherit;
-    border-bottom-right-radius: 0.55rem;
-    transform: rotate(28deg) skewX(-8deg);
+    z-index: -1;
+    right: var(--r);
+    bottom: -12px;
+    width: 34px;
+    height: 22px;
+    background: var(--bubble);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Cpath d='M34 5H12C8 9 5 14 1 21C12 17 20 12 27 8C30 6 33 5 34 5Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Cpath d='M34 5H12C8 9 5 14 1 21C12 17 20 12 27 8C30 6 33 5 34 5Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   }
 
   @media (min-width: 640px) {
     .memoji-bubble {
-      font-size: 0.72rem;
-      padding: 0.55rem 1.6rem 0.6rem;
+      --r: 18px;
+      font-size: 0.78rem;
+      padding: 0.48rem 0.9rem 0.52rem;
     }
   }
 
   @media (min-width: 768px) {
     .memoji-bubble {
-      font-size: 0.85rem;
+      --r: 20px;
+      font-size: 0.9rem;
       bottom: calc(100% + 0.2rem);
     }
   }
 
   @media (min-width: 1024px) {
     .memoji-bubble {
-      font-size: 1.05rem;
-      padding: 0.62rem 1.9rem 0.68rem;
+      font-size: 1.02rem;
+      padding: 0.55rem 1rem 0.58rem;
     }
   }
 
