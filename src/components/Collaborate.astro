@@ -42,11 +42,31 @@ import collaborate from "../assets/collaborate.webp";
     white-space: nowrap;
     padding: 0.7rem 1.2rem;
     border-radius: 25px;
-    transition: opacity 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow:
+      0 4px 10px -2px rgb(0 0 0 / 0.12),
+      0 2px 4px -2px rgb(0 0 0 / 0.08);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
   }
 
   .collab-bubble:hover {
-    opacity: 0.9;
+    transform: translateY(-0.25rem);
+    box-shadow:
+      0 20px 25px -5px rgb(0 0 0 / 0.1),
+      0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+
+  .collab-bubble:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .collab-bubble:focus-visible {
+    outline: 2px solid var(--bubble);
+    outline-offset: 3px;
   }
 
   .collab-bubble::before,
