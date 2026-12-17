@@ -43,11 +43,11 @@ export const siteConfig = {
       skills: ["Java", "Selenium", "Spring Boot", "PostgreSQL"],
     },
     {
-      name: "TradisoundsAR",
+      name: "gRPC Delivery Test Automation",
       description:
-        "Android AR app for Indonesian traditional instruments. Marker and markerless views in Unity and Vuforia, with 3D models, instrument audio, and a scored quiz.",
-      link: "https://github.com/ankiprawira/TradisoundsAR",
-      skills: ["Unity", "C#", "Vuforia", "Android"],
+        "Black-box BDD QA test suite for a gRPC DeliveryService, built with pytest, pytest-bdd, and a Page Object Model client layer covering orders, server-streaming tracking, and error handling.",
+      link: "https://github.com/ankiprawira/grpc-delivery-qa",
+      skills: ["Python", "gRPC", "pytest-bdd", "Protobuf"],
     },
   ],
   projectsCta: {
